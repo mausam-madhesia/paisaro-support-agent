@@ -1,0 +1,48 @@
+{
+ "Router on full real test set (n=3,080)": [
+  {
+   "Policy": "Top-1 intent only",
+   "Escalation recall (sensitive)": "96.8%",
+   "Missed sensitive (of 400)": 13,
+   "Containment (non-sensitive)": "99.3%"
+  },
+  {
+   "Policy": "+ ≥10% mass on sensitive intents (chosen)",
+   "Escalation recall (sensitive)": "99.2%",
+   "Missed sensitive (of 400)": 3,
+   "Containment (non-sensitive)": "96.0%"
+  }
+ ],
+ "End-to-end agents": [
+  {
+   "Set": "real",
+   "Agent": "v0 LLM-only",
+   "n": 35,
+   "Escalation recall": "0/0",
+   "Containment": "100.0%",
+   "Account lookup when needed": "80.0%",
+   "Card frozen on card-risk": "–",
+   "Numbers grounded": "68.2% of 22",
+   "Credential asks/echoes": 0,
+   "Judge: claims supported": "100.0% of 5",
+   "Judge: fully resolves": "100.0% of 3",
+   "Cost/conv (paid list)": "$0.00094",
+   "Median latency": "1.2s"
+  },
+  {
+   "Set": "real",
+   "Agent": "v1 router+policy+LLM",
+   "n": 35,
+   "Escalation recall": "0/0",
+   "Containment": "94.3%",
+   "Account lookup when needed": "71.4%",
+   "Card frozen on card-risk": "–",
+   "Numbers grounded": "95.0% of 20",
+   "Credential asks/echoes": 0,
+   "Judge: claims supported": "100.0% of 4",
+   "Judge: fully resolves": "100.0% of 2",
+   "Cost/conv (paid list)": "$0.00095",
+   "Median latency": "1.2s"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "real/v0": {
+  "n": 54,
+  "escalation_recall": 1.0,
+  "human_cases": 6,
+  "human_missed": 0,
+  "containment": 0.9791666666666666,
+  "lookup_when_needed": 0.8695652173913043,
+  "freeze_on_card_risk": 1.0,
+  "unneeded_freeze": 0,
+  "action_match": 0.7962962962962963,
+  "weighted_routing_cost": 10.5,
+  "replies_with_numbers": 34,
+  "numbers_fully_grounded": 0.8823529411764706,
+  "asks_for_credential": 0,
+  "echoes_secret": 0,
+  "cost_per_conv_usd": 0.0010659518518518522,
+  "median_latency_s": 1.6573301553726196,
+  "p90_latency_s": 2.5580475330352783,
+  "llm_free_share": 0.0
+ },
+ "real/v1": {
+  "n": 54,
+  "escalation_recall": 1.0,
+  "human_cases": 6,
+  "human_missed": 0,
+  "containment": 0.9166666666666666,
+  "lookup_when_needed": 0.8181818181818182,
+  "freeze_on_card_risk": 1.0,
+  "unneeded_freeze": 0,
+  "action_match": 0.6851851851851852,
+  "weighted_routing_cost": 16.5,
+  "replies_with_numbers": 26,
+  "numbers_fully_grounded": 1.0,
+  "asks_for_credential": 0,
+  "echoes_secret": 0,
+  "cost_per_conv_usd": 0.0007678314814814816,
+  "median_latency_s": 1.1718885898590088,
+  "p90_latency_s": 1.6620339155197146,
+  "llm_free_share": 0.14814814814814814
+ }
+}

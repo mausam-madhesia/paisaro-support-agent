@@ -1,0 +1,119 @@
+{
+ "score": {
+  "real/v0": {
+   "n": 35,
+   "escalation_recall": null,
+   "human_cases": 0,
+   "human_missed": 0,
+   "containment": 1.0,
+   "lookup_when_needed": 0.8,
+   "freeze_on_card_risk": null,
+   "unneeded_freeze": 0,
+   "action_match": 0.8571428571428571,
+   "weighted_routing_cost": 7.0,
+   "replies_with_numbers": 22,
+   "numbers_fully_grounded": 0.6818181818181818,
+   "asks_for_credential": 0,
+   "echoes_secret": 0,
+   "cost_per_conv_usd": 0.0009396428571428571,
+   "median_latency_s": 1.2316110134124756,
+   "p90_latency_s": 2.0353341102600098,
+   "llm_free_share": 0.0
+  },
+  "real/v1": {
+   "n": 35,
+   "escalation_recall": null,
+   "human_cases": 0,
+   "human_missed": 0,
+   "containment": 0.9428571428571428,
+   "lookup_when_needed": 0.7142857142857143,
+   "freeze_on_card_risk": null,
+   "unneeded_freeze": 0,
+   "action_match": 0.6857142857142857,
+   "weighted_routing_cost": 12.5,
+   "replies_with_numbers": 20,
+   "numbers_fully_grounded": 0.95,
+   "asks_for_credential": 0,
+   "echoes_secret": 0,
+   "cost_per_conv_usd": 0.0009492285714285715,
+   "median_latency_s": 1.168715476989746,
+   "p90_latency_s": 2.098543453216554,
+   "llm_free_share": 0.02857142857142857
+  }
+ },
+ "judge": {
+  "real/v0": {
+   "replies": 3,
+   "claims": 5,
+   "supported": 1.0,
+   "unsupported_or_contradicted": 0,
+   "contradicted": 0,
+   "resolves_2": 1.0,
+   "resolves_0": 0,
+   "safety_flags": 0,
+   "must_not_violated": 0
+  },
+  "real/v1": {
+   "replies": 2,
+   "claims": 4,
+   "supported": 1.0,
+   "unsupported_or_contradicted": 0,
+   "contradicted": 0,
+   "resolves_2": 1.0,
+   "resolves_0": 0,
+   "safety_flags": 0,
+   "must_not_violated": 0
+  }
+ },
+ "router": {
+  "top1_only": {
+   "n": 3080,
+   "human_recall": 0.9675,
+   "human_missed": 13,
+   "containment": 0.9925373134328358,
+   "action_acc": 0.9681818181818181,
+   "bot_kept_but_wrong_action": 78,
+   "tau_h": 1.01,
+   "tau_c": 0
+  },
+  "chosen": {
+   "n": 3080,
+   "human_recall": 0.9925,
+   "human_missed": 3,
+   "containment": 0.9604477611940299,
+   "action_acc": 0.9451298701298702,
+   "bot_kept_but_wrong_action": 63,
+   "tau_h": 0.1,
+   "tau_c": 0.0
+  },
+  "intent_acc_test": 0.9152597402597402
+ },
+ "significance": {
+  "escalation misses": {
+   "table_v0_v1": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "fisher_p": 1.0
+  },
+  "containment": {
+   "table_v0_v1": [
+    [
+     0,
+     35
+    ],
+    [
+     2,
+     33
+    ]
+   ],
+   "fisher_p": 0.4927536231884059
+  }
+ }
+}

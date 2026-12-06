@@ -1,0 +1,23 @@
+{
+ "top1_only": {
+  "n": 3080,
+  "human_recall": 0.9675,
+  "human_missed": 13,
+  "containment": 0.9925373134328358,
+  "action_acc": 0.9681818181818181,
+  "bot_kept_but_wrong_action": 78,
+  "tau_h": 1.01,
+  "tau_c": 0
+ },
+ "chosen": {
+  "n": 3080,
+  "human_recall": 0.9925,
+  "human_missed": 3,
+  "containment": 0.9604477611940299,
+  "action_acc": 0.9451298701298702,
+  "bot_kept_but_wrong_action": 63,
+  "tau_h": 0.1,
+  "tau_c": 0.0
+ },
+ "intent_acc_test": 0.9152597402597402
+}
