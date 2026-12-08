@@ -9,6 +9,8 @@ An AI support agent for **Paisaro**, a **fictional** Indian digital-banking app 
 | **Synthetic, labelled** | Paisaro's fees and limits, every customer account the tools return (`src/accounts.py`), and a 30-case adversarial set (`data/adversarial.jsonl`). |
 | **Models (free tiers)** | Agent: Gemini 3.5 Flash-Lite. Judge: Groq `openai/gpt-oss-120b`, a different model family. Router: scikit-learn, runs locally. |
 
+**Live demo:** [paisaro-assist.streamlit.app](https://paisaro-assist.streamlit.app/) (the LLM step runs on a free-tier key, so the first reply after the app wakes up can take 10–20 s)
+
 **PM docs:** [PRD](docs/PRD.md) · [Metrics tree](docs/METRICS_TREE.md) · [User research](docs/USER_RESEARCH.md) · [Experiment & rollout plan](docs/EXPERIMENT_PLAN.md) · [Business case](docs/BUSINESS_CASE.md) · [One-pager](docs/one_pager.pdf)
 
 ## Why this problem
