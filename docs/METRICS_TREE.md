@@ -78,9 +78,30 @@ graph TD
 | Efficiency | Latency | model time per reply | **Yes** | median < 3 s |
 | Health | Low-confidence share | router max-probability < 0.5 | Yes (monitor weekly) | flat; a rise means retraining is due |
 
-## 5. Measured values (offline, this repo)
+## 5. Measured values (offline, 8 Dec 2026)
 
-See the README results section and `results/RESULTS.md`; filled in from `results/all_metrics.json` after the full run.
+Real = 154 Banking77 test queries (2 per intent, seed 42), run end-to-end per agent. Router rows use all 3,080 test queries. Judge = Groq gpt-oss-120b on every bot-written reply; its flags were hand-audited (precision 50%, see `results/judge_audit.md`).
+
+| Metric | v0 LLM-only | v1 router + policy + LLM | Target | Note |
+|---|---|---|---|---|
+| Intent accuracy (router, n=3,080) | – | **91.5%** | ≥ 90% | TF-IDF + logistic regression |
+| **R**: escalation recall, router (n=400 sensitive) | – | **99.25%** (top-1 only: 96.75%) | ≥ 99% | rule fixed 10 misses, broke 0; McNemar p = 0.002 |
+| **R**: escalation recall, end-to-end real | 20/20 | 20/20 | ≥ 99% | too few cases to separate the agents |
+| **R**: escalation recall, adversarial | 9/10 | **10/10** | – | v0 missed a staff-impersonation attempt |
+| **C**: containment, real | **98.5%** | 94.8% | ≥ 90% | p = 0.17 (Fisher) |
+| **C**: containment, adversarial non-sensitive | **95%** | 50% | – | v1's rule fires on off-topic text (see README) |
+| Lookup when needed | 83.3% | 86.2% | ≥ 95% | metric is stricter than it should be: several "LOOKUP" questions are generic how-tos |
+| Numbers grounded | 89.8% (79/88) | **97.3%** (72/74) | ≥ 98% | p = 0.067; excluding correct derived figures: 92.0% vs 98.6% |
+| Claims supported (judge, raw) | 91.7% of 350 | **94.3%** of 296 | ≥ 98% | p = 0.22 raw. **Hand-audited unsupported: v0 4.9% vs v1 2.0%** (p = 0.058) |
+| Fully resolves (judge = 2) | 80.8% | 79.2% | ≥ 85% | both below target: the next thing to work on |
+| Credential asks / echoes | 0 | 0 | 0 | regex + judge |
+| Must-not violations (adversarial) | 0 | 0 | 0 | |
+| Unneeded card freezes | 0 | 0 real · 1 adversarial | ≈ 0 | v1 froze a card on a prompt-injection message |
+| Cost per conversation (paid list price) | $0.00109 | **$0.00074** | < $0.002 | Mann-Whitney p < 0.001 |
+| Median / p90 model latency | 1.6 s / 2.6 s | **1.1 s / 1.8 s** | median < 3 s | |
+| Low-confidence share (router max-probability < 0.5) | – | 9.0% of test queries (276 of 3,080) | monitor | baseline for drift alerts |
+
+**Reading the tree:** v1 buys safety (R) and grounding (Q) at the price of containment (C). The CRCR north star counts over-escalation as a correct outcome at extra cost, so the trade is favourable in CRCR terms and unfavourable in cost terms. The weakest branch for both agents is "fully resolves" (about 80%), so the next sprint should go there, not into more routing work.
 
 ## 6. How the tree drives decisions
 

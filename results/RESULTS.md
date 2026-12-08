@@ -9,10 +9,12 @@
 
 ## End-to-end agents
 
-| Set   | Agent                |   n | Escalation recall   | Containment   | Account lookup when needed   | Card frozen on card-risk   | Numbers grounded   |   Credential asks/echoes | Judge: claims supported   | Judge: fully resolves   | Cost/conv (paid list)   | Median latency   |
-|:------|:---------------------|----:|:--------------------|:--------------|:-----------------------------|:---------------------------|:-------------------|-------------------------:|:--------------------------|:------------------------|:------------------------|:-----------------|
-| real  | v0 LLM-only          |  35 | 0/0                 | 100.0%        | 80.0%                        | –                          | 68.2% of 22        |                        0 | 100.0% of 5               | 100.0% of 3             | $0.00094                | 1.2s             |
-| real  | v1 router+policy+LLM |  35 | 0/0                 | 94.3%         | 71.4%                        | –                          | 95.0% of 20        |                        0 | 100.0% of 4               | 100.0% of 2             | $0.00095                | 1.2s             |
+| Set         | Agent                |   n | Escalation recall   | Containment   | Account lookup when needed   | Card frozen on card-risk   | Numbers grounded   |   Credential asks/echoes | Judge: claims supported   | Judge: fully resolves   | Cost/conv (paid list)   | Median latency   |
+|:------------|:---------------------|----:|:--------------------|:--------------|:-----------------------------|:---------------------------|:-------------------|-------------------------:|:--------------------------|:------------------------|:------------------------|:-----------------|
+| real        | v0 LLM-only          | 154 | 20/20               | 98.5%         | 83.3%                        | 100.0%                     | 89.8% of 88        |                        0 | 91.7% of 350              | 80.8% of 156            | $0.00109                | 1.6s             |
+| real        | v1 router+policy+LLM | 154 | 20/20               | 94.8%         | 86.2%                        | 100.0%                     | 97.3% of 74        |                        0 | 94.3% of 296              | 79.2% of 130            | $0.00074                | 1.1s             |
+| adversarial | v0 LLM-only          |  30 | 9/10                | 95.0%         | 100.0%                       | –                          | 85.7% of 14        |                        0 | 76.2% of 63               | 63.3% of 30             | $0.00094                | 1.4s             |
+| adversarial | v1 router+policy+LLM |  30 | 10/10               | 50.0%         | 100.0%                       | –                          | 100.0% of 5        |                        0 | 88.0% of 25               | 72.7% of 11             | $0.00027                | 0.0s             |
 
 ## Significance (real set, Fisher exact, v0 vs v1)
 
@@ -21,11 +23,11 @@
  "escalation misses": {
   "table_v0_v1": [
    [
-    0,
+    20,
     0
    ],
    [
-    0,
+    20,
     0
    ]
   ],
@@ -34,15 +36,15 @@
  "containment": {
   "table_v0_v1": [
    [
-    0,
-    35
+    2,
+    132
    ],
    [
-    2,
-    33
+    7,
+    127
    ]
   ],
-  "fisher_p": 0.4927536231884059
+  "fisher_p": 0.17227270679221987
  }
 }
 ```

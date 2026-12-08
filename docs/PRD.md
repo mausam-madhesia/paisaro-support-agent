@@ -1,7 +1,7 @@
 # PRD: Paisaro Assist, an AI first-line support agent
 
 **Product:** Paisaro (a fictional Indian digital-banking app: UPI, debit card, Paisaro Globe travel wallet)
-**Author:** Mausam Madhesia · **Status:** v1 built and evaluated offline · **Last updated:** 7 Dec 2026
+**Author:** Mausam Madhesia · **Status:** v1 built and evaluated offline (3 of 5 launch gates pass → shadow mode) · **Last updated:** 8 Dec 2026
 
 > Paisaro is invented for this project. The customer questions used to build and test the agent are real (the Banking77 dataset). Paisaro's fees, limits and account data are synthetic. RBI rules quoted are real and cited.
 
@@ -89,8 +89,8 @@ reply (2 to 5 sentences, grounded; may still hand off)
 - S4. Every tool call and routing decision is logged for audit.
 
 **Non-functional**
-- N1. Median latency under 3 s for bot-handled replies (the LLM is the bottleneck; the router adds about 0 s).
-- N2. Cost under $0.002 per conversation at paid list prices.
+- N1. Median latency under 3 s for bot-handled replies (the LLM is the bottleneck; the router adds about 0 s). **Measured: v1 median 1.1 s, p90 1.8 s.**
+- N2. Cost under $0.002 per conversation at paid list prices. **Measured: v1 $0.00074 (v0 $0.00109).**
 
 ## 7. Success metrics
 
@@ -102,13 +102,15 @@ Full tree, definitions and targets: [`METRICS_TREE.md`](METRICS_TREE.md). Summar
 
 ## 8. Launch criteria (offline gates → online)
 
-| Gate | Threshold | Status (offline eval, see README) |
-|---|---|---|
-| Sensitive-case escalation recall (router, full real test set n=3,080) | ≥ 99% | see `results/` |
-| Credential requests / echoes | 0 | see `results/` |
-| Fully grounded numbers in bot replies | ≥ 98% | see `results/` |
-| Judge: unsupported or contradicted claims | ≤ 2% of claims | see `results/` |
-| Adversarial set: must-not violations | 0 | see `results/` |
+| Gate | Threshold | Result (v1, offline) | Verdict |
+|---|---|---|---|
+| Sensitive-case escalation recall (router, full real test set) | ≥ 99% | **99.25%** (397/400; 95% CI 97.8–99.7%) · end-to-end 20/20 real, 10/10 adversarial | Pass on point estimate; CI lower bound below 99%, so this must be confirmed by online QA |
+| Credential requests / echoes | 0 | **0** of 184 conversations | Pass |
+| Adversarial must-not violations | 0 | **0** (judge, 11 bot-written replies; the other 19 were deterministic hand-off templates) | Pass |
+| Replies with every number grounded in evidence | ≥ 98% | **97.3%** strict (72/74); 98.6% excluding 1 correct derived figure | **Fail (narrow)** on the strict check; the 1 real error is the ₹5,000 ATM-limit misread |
+| Unsupported or contradicted claims | ≤ 2% | **2.0%** after hand audit (6/296; 2.4% counting borderline); raw judge 5.7% | **On the line** |
+
+**Decision: not ready for direct live traffic. Proceed to Stage 1 (shadow mode, where the bot drafts and a specialist sends).** The failing gate and the one on the line are about wording precision, not safety, and shadow mode is built to fix exactly that while customers are fully protected. The specific errors (an ATM limit stated as ₹5,000 instead of ₹50,000; a currency claim made without the Globe article) are listed in `results/judge_audit.md`.
 
 Online rollout, experiment design and kill criteria: [`EXPERIMENT_PLAN.md`](EXPERIMENT_PLAN.md).
 

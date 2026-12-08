@@ -81,7 +81,7 @@ fig.tight_layout(); fig.savefig('docs/img/threshold_tradeoff.png', dpi=180); plt
 # ---------- chart 2: v0 vs v1 ----------
 x0, x1 = S.get('real/v0'), S.get('real/v1')
 if x0 and x1:
-    mets = [("Escalation recall", 'escalation_recall'), ("Containment", 'containment'), ("Lookup when needed", 'lookup_when_needed'),
+    mets = [(f"Escalation recall (n={x1['human_cases']})", 'escalation_recall'), ("Containment", 'containment'), ("Lookup when needed", 'lookup_when_needed'),
             ("Numbers grounded", 'numbers_fully_grounded')]
     fig, ax = plt.subplots(figsize=(6.4, 3.6)); y = np.arange(len(mets)); h = .36
     for off, x, col, lab in ((-h/2 - .01, x0, ORANGE, 'v0 LLM-only'), (h/2 + .01, x1, BLUE, 'v1 router + policy + LLM')):
@@ -91,4 +91,6 @@ if x0 and x1:
     ax.set_yticks(y, [m for m, _ in mets]); ax.invert_yaxis(); ax.set_xlim(0, 112)
     ax.set_xlabel(f"% (real Banking77 test sample, n={x1['n']} per agent)")
     ax.set_title('End-to-end: LLM-only vs router-guarded agent', color=INK, loc='left', fontsize=11)
-    ax.legend(frameon=False, fontsize=8, loc='lower right'); fig.tight_layout(); fig.savefig('docs/img/v0_vs_v1.png', dpi=180); plt.close(fig)
+    ax.legend(frameon=False, fontsize=8, loc='lower left', bbox_to_anchor=(0, 1.0), ncol=2)
+    ax.set_title('End-to-end: LLM-only vs router-guarded agent', color=INK, loc='left', fontsize=11, pad=22)
+    fig.tight_layout(); fig.savefig('docs/img/v0_vs_v1.png', dpi=180); plt.close(fig)
